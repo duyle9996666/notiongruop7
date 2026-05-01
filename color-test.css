@@ -1,0 +1,719 @@
+/* ═══════════════════════════════════════════════════════════
+   BÁO TƯỜNG ĐIỆN TỬ - NOTION HỌC TẬP
+   Phong cách: Glacier Network - Dark Futuristic
+   ═══════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
+
+/* --- 1. BIẾN MÀU SẮC --- */
+:root {
+    --bg-body: #080b12;
+    --bg-header: #080b12;
+    --bg-article: rgba(14, 20, 33, 0.7);
+    --bg-input: rgba(14, 20, 33, 0.8);
+    --bg-footer: #050810;
+    --text-main: #e4e8f1;
+    --text-secondary: #8892a8;
+    --border-color: rgba(0, 240, 255, 0.1);
+    --accent: #00f0ff;
+    --accent-dim: rgba(0, 240, 255, 0.15);
+    --accent-glow: rgba(0, 240, 255, 0.25);
+    --shadow: rgba(0, 0, 0, 0.4);
+    --card-bg: linear-gradient(145deg, rgba(14, 20, 33, 0.8), rgba(10, 15, 25, 0.9));
+    --glass: rgba(14, 20, 33, 0.6);
+    --glass-border: rgba(0, 240, 255, 0.08);
+    --star-color: rgba(255, 255, 255, 0.4);
+}
+
+[data-theme="dark"] {
+    --bg-body: #f0f2f5;
+    --bg-header: #ffffff;
+    --bg-article: rgba(255, 255, 255, 0.9);
+    --bg-input: #ffffff;
+    --bg-footer: #1a1a2e;
+    --text-main: #1a1a2e;
+    --text-secondary: #5a6072;
+    --border-color: rgba(0, 180, 200, 0.15);
+    --accent: #009daa;
+    --accent-dim: rgba(0, 157, 170, 0.1);
+    --accent-glow: rgba(0, 157, 170, 0.2);
+    --shadow: rgba(0, 0, 0, 0.06);
+    --card-bg: linear-gradient(145deg, #ffffff, #f8f9fc);
+    --glass: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(0, 157, 170, 0.12);
+    --star-color: transparent;
+}
+
+/* --- 2. KEYFRAMES --- */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glowPulse {
+    0%, 100% { text-shadow: 0 0 20px rgba(0, 240, 255, 0.3), 0 0 60px rgba(0, 240, 255, 0.1); }
+    50% { text-shadow: 0 0 40px rgba(0, 240, 255, 0.5), 0 0 80px rgba(0, 240, 255, 0.2); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes borderGlow {
+    0%, 100% { border-color: rgba(0, 240, 255, 0.08); }
+    50% { border-color: rgba(0, 240, 255, 0.25); }
+}
+
+@keyframes starTwinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+@keyframes lineExpand {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes subtleRotate {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* --- 3. CÀI ĐẶT CHUNG --- */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.75;
+    color: var(--text-main);
+    background-color: var(--bg-body);
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.5s ease, color 0.5s ease;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+}
+
+/* --- Stars background --- */
+body::before,
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 25% 45%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 40% 15%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 55% 70%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 70% 30%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 85% 55%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 15% 80%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 50% 90%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 90% 85%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 35% 60%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 65% 10%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 80% 75%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 5% 50%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 95% 40%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 45% 35%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 20% 5%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 75% 95%, var(--star-color) 50%, transparent 50%);
+    animation: starTwinkle 4s ease-in-out infinite alternate;
+}
+
+body::after {
+    background-image:
+        radial-gradient(1px 1px at 12% 32%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 28% 68%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 42% 48%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 58% 22%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 72% 58%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 88% 12%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 8% 92%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1.5px 1.5px at 62% 82%, var(--star-color) 50%, transparent 50%),
+        radial-gradient(1px 1px at 32% 95%, var(--star-color) 50%, transparent 50%);
+    animation: starTwinkle 5s ease-in-out 1s infinite alternate;
+}
+
+::selection {
+    background: var(--accent);
+    color: #080b12;
+}
+
+/* --- 4. NÚT CHUYỂN ĐỔI --- */
+#theme-toggle {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 1001;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    font-size: 1.2rem;
+    color: var(--text-main);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#theme-toggle:hover {
+    transform: translateY(-2px) scale(1.08);
+    border-color: var(--accent);
+    box-shadow: 0 4px 25px var(--accent-glow), 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+#theme-toggle:active {
+    transform: scale(0.94);
+}
+
+/* --- 5. HEADER --- */
+header {
+    background: var(--bg-header);
+    min-height: 360px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* Radial glow behind header */
+header::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 600px;
+    background: radial-gradient(ellipse, rgba(0, 240, 255, 0.06) 0%, rgba(0, 240, 255, 0.02) 40%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Bottom fade */
+header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(to top, var(--bg-body), transparent);
+    pointer-events: none;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeInDown 1.2s ease-out;
+    padding: 20px;
+}
+
+.ht12 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--text-main);
+    background: linear-gradient(135deg, #ffffff 30%, var(--accent) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: shimmer 6s linear infinite, glowPulse 4s ease-in-out infinite;
+}
+
+.T3 {
+    font-weight: 500;
+    font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+    color: var(--text-secondary);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+
+/* --- 6. NỘI DUNG CHÍNH --- */
+main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 24px;
+    position: relative;
+    z-index: 1;
+}
+
+section {
+    margin-bottom: 70px;
+    animation: fadeInUp 0.8s ease-out both;
+}
+
+section:nth-child(1) { animation-delay: 0.15s; }
+section:nth-child(2) { animation-delay: 0.3s; }
+section:nth-child(3) { animation-delay: 0.45s; }
+
+/* Section intro paragraph */
+#gioi-thieu p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.9;
+}
+
+/* --- H2 --- */
+h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 28px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 12px;
+    border-bottom: none;
+    color: var(--text-main);
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    transform-origin: left;
+    animation: lineExpand 1s ease-out forwards;
+    border-radius: 1px;
+}
+
+/* --- 7. ARTICLE CARDS --- */
+article {
+    background: var(--card-bg);
+    padding: 30px 32px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    animation: cardReveal 0.7s ease-out both;
+}
+
+article:nth-child(1) { animation-delay: 0.4s; }
+article:nth-child(2) { animation-delay: 0.6s; }
+
+/* Top accent line */
+article::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+/* Corner glow */
+article::after {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+article:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 240, 255, 0.2);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3), 0 0 30px var(--accent-dim);
+}
+
+article:hover::before,
+article:hover::after {
+    opacity: 1;
+}
+
+h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 14px;
+    color: var(--text-main);
+}
+
+article p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.85;
+}
+
+ul {
+    padding-left: 0;
+    list-style: none;
+    margin-top: 16px;
+}
+
+li {
+    margin-bottom: 14px;
+    padding-left: 24px;
+    position: relative;
+    color: var(--text-secondary);
+    font-size: 0.93rem;
+    line-height: 1.7;
+    transition: all 0.3s ease;
+}
+
+li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+li:hover {
+    transform: translateX(6px);
+    color: var(--text-main);
+}
+
+li:hover::before {
+    transform: scale(1.4);
+    box-shadow: 0 0 14px var(--accent-glow);
+}
+
+/* --- 8. GÓC SÁNG TẠO --- */
+/* --- 8. GÓC SÁNG TẠO (Đã chỉnh lại theo bản gốc của bạn) --- */
+#media {
+    padding: 20px;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.gallery img {
+    width: 300px; /* Trả lại kích thước chuẩn của bạn */
+    height: auto;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 30px var(--shadow);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    object-fit: cover;
+    animation: cardReveal 0.8s ease-out both;
+}
+
+.gallery img:nth-child(1) { animation-delay: 0.5s; }
+.gallery img:nth-child(2) { animation-delay: 0.65s; }
+
+.gallery img:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 12px 40px var(--accent-glow);
+    border-color: var(--accent);
+}
+
+.gallery p {
+    width: 100%;
+    text-align: center;
+    font-weight: 700;
+    margin-top: 25px;
+    color: var(--text-main);
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+.gallery video {
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 2px solid var(--border-color);
+    box-shadow: 0 15px 45px var(--shadow);
+    transition: all 0.5s ease;
+    animation: cardReveal 0.8s ease-out both;
+    animation-delay: 0.8s;
+}
+
+.gallery video:hover {
+    box-shadow: 0 16px 50px var(--accent-glow);
+    border-color: var(--accent);
+}
+/* --- 9. GÓC PHẢN HỒI --- */
+#binh-luan {
+    background: var(--glass);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    padding: 48px;
+    border-radius: 20px;
+    max-width: 860px;
+    margin: 40px auto;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    animation: cardReveal 0.8s ease-out both;
+    animation-delay: 0.6s;
+    transition: all 0.5s ease;
+    position: relative;
+    z-index: 1;
+}
+
+#binh-luan:hover {
+    border-color: rgba(0, 240, 255, 0.15);
+    box-shadow: 0 12px 50px rgba(0, 0, 0, 0.3), 0 0 30px var(--accent-dim);
+}
+
+#binh-luan h2 {
+    margin-bottom: 30px;
+}
+
+#binh-luan label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 20px;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+#binh-luan label:first-of-type {
+    margin-top: 0;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: var(--bg-input);
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-dim), 0 0 20px var(--accent-dim);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* --- Submit Button --- */
+button[type="submit"] {
+    background: linear-gradient(135deg, var(--accent), #00b8c9);
+    color: #080b12;
+    padding: 14px 36px;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin-top: 24px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(0, 240, 255, 0.25);
+}
+
+button[type="submit"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transition: left 0.5s ease;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(0, 240, 255, 0.35), 0 0 40px rgba(0, 240, 255, 0.15);
+}
+
+button[type="submit"]:hover::before {
+    left: 100%;
+}
+
+button[type="submit"]:active {
+    transform: translateY(-1px) scale(0.97);
+}
+
+/* --- 10. FOOTER --- */
+footer {
+    background: linear-gradient(180deg, var(--bg-footer), #000000);
+    color: #ffffff;
+    padding: 50px 24px;
+    text-align: center;
+    margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+footer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 150px;
+    background: radial-gradient(ellipse, rgba(0, 240, 255, 0.04) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+footer p {
+    margin: 10px 0;
+    opacity: 0.5;
+    font-size: 0.88rem;
+    transition: opacity 0.3s ease;
+    position: relative;
+    z-index: 1;
+}
+
+footer p:hover {
+    opacity: 1;
+}
+
+footer p:nth-child(2) {
+    font-weight: 700;
+    color: var(--accent);
+    opacity: 0.9;
+}
+
+/* --- 11. RESPONSIVE --- */
+@media (max-width: 768px) {
+    header {
+        min-height: 280px;
+    }
+
+    .ht12 {
+        font-size: 1.6rem;
+    }
+
+    main {
+        padding: 40px 16px;
+    }
+
+    article {
+        padding: 22px 20px;
+    }
+
+    #binh-luan {
+        padding: 30px 20px;
+        margin: 20px 16px;
+        border-radius: 16px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- 12. SCROLLBAR --- */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-body);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 240, 255, 0.2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+}
+
+/* --- 13. PERFORMANCE --- */
+@media (prefers-reduced-motion: no-preference) {
+    section, article, .gallery img, .gallery video, #binh-luan {
+        will-change: transform, opacity;
+    }
+}

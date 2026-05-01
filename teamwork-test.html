@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Tường Điện Tử - Notion Học Tập</title>
+    <link rel="stylesheet" href="color-test.css"> </head>
+<body>
+    <button id="theme-toggle" title="Chuyển chế độ sáng/tối">🌓</button>
+
+    <header>
+        <div class="header-content">
+            <h1 class="ht12">NOTION: TRẠM DỪNG CHÂN TRI THỨC</h1>
+            <p class="T3">Tối ưu hóa việc học – Làm chủ thời gian</p>
+        </div>
+    </header>
+
+    <main>
+        <section id="gioi-thieu">
+            <h2>Notion là gì?</h2>
+            <p>Notion không chỉ đơn thuần là một ứng dụng ghi chép, mà nó là một hệ sinh thái làm việc tất cả trong một (all-in-one workspace). Đối với học sinh, Notion giống như một "bộ não thứ hai", nơi bạn có thể kết hợp giữa việc soạn thảo văn bản, quản lý cơ sở dữ liệu và lên kế hoạch cá nhân trên cùng một nền tảng. Dù bạn đang sử dụng máy tính hay điện thoại, mọi dữ liệu đều được đồng bộ hóa tức thời, giúp việc truy cập tài liệu học tập trở nên khoa học và linh hoạt hơn bao giờ hết trong thời đại số.</p>
+        </section>
+
+        <section id="bai-viet">
+            <article>
+                <h3>1. Lập kế hoạch học tập (Study Planner)</h3>
+                <p>Việc ghi nhớ hàng tá hạn nộp bài (deadline) và lịch kiểm tra thường gây ra áp lực rất lớn. Với tính năng Database (Cơ sở dữ liệu) mạnh mẽ của Notion, bạn có thể tự xây dựng cho mình một hệ thống theo dõi học tập thông minh.</p>
+                <ul>
+                	<li>Quản lý Deadline: Bạn có thể phân loại bài tập theo môn học, mức độ ưu tiên và trạng thái hoàn thành. </li>
+                	<li>Chế độ Calendar View: Chỉ với một cú click chuột, toàn bộ kế hoạch sẽ hiển thị dưới dạng lịch tháng hoặc lịch tuần, giúp bạn có cái nhìn trực quan nhất để điều phối thời gian ôn luyện, tránh tình trạng "nước đến chân mới nhảy". </li>
+                </ul>
+            </article>
+            <article>
+                <h3>2. Ghi chú thông minh (Smart Notes)</h3>
+                <p>Thay vì ghi chép một cách thụ động theo kiểu truyền thống, Notion cho phép bạn ứng dụng các phương pháp học tập đỉnh cao như Active Recall (Gợi nhớ chủ động).</p>
+                <ul>
+                	<li>Tính năng Toggle List: Bạn có thể ẩn câu trả lời dưới các thẻ đóng/mở. Điều này buộc não bộ phải vận động để nhớ lại kiến thức trước khi xem đáp án, giúp ghi nhớ sâu và lâu hơn. </li>
+                	<li>Tích hợp đa phương tiện: Bạn dễ dàng nhúng (embed) video bài giảng, hình ảnh sơ đồ tư duy hoặc các đoạn mã nguồn ngay trong bài viết, biến trang ghi chú thành một kho lưu trữ kiến thức sống động và đầy cảm hứng.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section id="media">
+            <h2>Góc sáng tạo</h2>
+            <div class="gallery">
+                <img src="notion1.jpg" alt="Mẫu Notion học tập" width="300">
+                <img src="notion3.jpg" alt="Mẫu Notion học tập" width="300">
+                <p>Video: Hướng dẫn setup Notion cơ bản cho người mới.</p>
+                <video src="videonotion.mp4" width="100%" height="auto" controls> </video>
+                
+            </div>
+        </section>
+    </main>
+
+    <section id="binh-luan">
+        <h2>Góc phản hồi</h2>
+        <form>
+            <label for="name">Tên của bạn:</label><br>
+            <input type="text" id="name" name="name" placeholder="Nhập tên..."><br><br>
+            <label for="feedback">Câu hỏi hoặc góp ý:</label><br>
+            <textarea id="feedback" name="feedback" rows="4" cols="50"></textarea><br>
+            <button type="submit">Gửi thông tin</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>Thực hiện bởi: Nhóm Sáng Tạo - Lớp 12A4</p>
+        <p>Founder Email : leduy100111@gmail.com</p>
+        <p>Ngày cập nhật: 22/2/2026</p>
+        <p>Nguồn tham khảo: Notion.so, Pinterest</p>
+    </footer>
+
+    <script>
+        const btn = document.getElementById('theme-toggle');
+        btn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        });
+    </script>
+
+</body>
+</html>
